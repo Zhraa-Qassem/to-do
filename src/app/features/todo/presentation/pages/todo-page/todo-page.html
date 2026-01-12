@@ -1,0 +1,20 @@
+<div class="todo-page">
+  <header class="header">
+    <h1 class="title">Todo List</h1>
+    <p class="counter">
+      @if (remainingCount() === 0) { All done! 🎉 } @else if (remainingCount()
+      === 1) { 1 task remaining } @else {
+      {{ remainingCount() }} tasks remaining }
+    </p>
+  </header>
+
+  <main class="main-content">
+    <app-todo-input (todoAdded)="addTodo($event)" />
+
+    <app-todo-list
+      [todos]="todos()"
+      (toggle)="toggleTodo($event)"
+      (delete)="deleteTodo($event)"
+    />
+  </main>
+</div>
