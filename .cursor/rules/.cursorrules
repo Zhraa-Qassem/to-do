@@ -1,0 +1,87 @@
+# Project Rules for Cursor AI
+
+## Tech Stack
+- **Framework**: Angular 20.x
+- **Language**: TypeScript 5.8+
+- **Reactive Library**: RxJS 7.8
+- **State Management**: Angular Signals (built-in reactivity)
+- **Storage**: localStorage via injectable service
+- **Build Tool**: Angular CLI / @angular/build
+
+## Naming Conventions
+- **Files**: kebab-case (e.g., `todo-item.component.ts`)
+- **Classes**: PascalCase (e.g., `TodoItemComponent`)
+- **Interfaces**: PascalCase without prefix (e.g., `Todo`, `BatchGetDocumentsResponse`)
+- **Services**: PascalCase with 'Service' suffix (e.g., `TodoService`)
+- **Variables/Functions**: camelCase (e.g., `getTodos()`, `isCompleted`)
+
+## Architecture Pattern
+Clean Architecture with feature-based organization:
+- **Presentation Layer** → UI components
+- **Core Layer** → Business logic, use cases, entities
+- **Data Layer** → API communication, repositories
+
+## Folder Structure Pattern
+```
+src/app/
+├── features/
+│   └── [feature-name]/
+│       ├── core/              # Business logic, use cases, entities
+│       ├── data/              # Repositories, data sources, API calls
+│       ├── presentation/      # Components, pages, UI logic
+│       └── feature.routes.ts
+│
+├── shared/
+│   ├── components/      # Reusable UI components
+│   ├── constants/       # Static values (permissions, icons, etc.)
+│   ├── directives/      # Custom directives
+│   ├── guards/          # Route guards
+│   ├── interceptors/    # HTTP interceptors
+│   ├── layouts/         # Layout components
+│   ├── pipes/           # Custom pipes
+│   ├── services/        # Shared services
+│   ├── types/           # TypeScript types/interfaces
+│   ├── utils/           # Utility functions
+│   └── validators/      # Form validators
+│
+├── app.ts               # Root component
+├── app.routes.ts        # Route definitions
+└── app.config.ts        # App configuration
+
+src/assets/
+├── fonts/         # Font files
+├── icons/         # SVG icons
+├── images/        # Logos, backgrounds, illustrations
+├── pdfs/          # Document files
+└── sheets/        # Excel/CSV templates
+
+src/environments/
+├── environment.ts
+├── environment.development.ts
+├── environment.staging.ts
+├── environment.preproduction.ts
+└── environment.production.ts
+
+src/styles/        # Global SCSS partials
+```
+
+## Angular Patterns
+- Use standalone components (Angular 20 default)
+- Prefer Signals over BehaviorSubject for local state
+- Use `inject()` function over constructor injection
+- Use `@if`, `@for`, `@switch` control flow syntax (Angular 17+)
+- Component files: `.ts` for logic, `.html` for template, `.css` for styles
+
+## Code Style
+- Prefer `const` over `let` when variable won't be reassigned
+- Use strict null checks
+- Always define return types for functions
+- Use async/await over raw Promises where applicable
+- Keep components small and focused (single responsibility)
+
+## Do NOT
+- Use `any` type unless absolutely necessary
+- Create components without proper typing
+- Skip error handling for async operations
+- Use deprecated Angular APIs (NgModule-based patterns unless required)
+
