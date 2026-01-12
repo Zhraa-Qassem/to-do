@@ -1,8 +1,8 @@
 # Implementation Plan
 
-## Architecture
+## Technical Overview
 
-Simple component-based structure:
+Simple component-based structure. TodoPageComponent holds all state and passes data down to child components via inputs. Child components emit events back up for user actions.
 
 ```
 TodoPageComponent (state + logic)
@@ -11,7 +11,9 @@ TodoPageComponent (state + logic)
     └── TodoItemComponent
 ```
 
-## Project Structure
+**Component Hierarchy:**
+
+## Proposed Project Structure
 
 ```
 src/app/
@@ -47,14 +49,14 @@ src/app/features/todo/
 ```
 -->
 
-## Components
+## Module Definitions
 
-| Component | Purpose |
-|-----------|---------|
-| `todo-page` | Holds `todos` Signal, handles add/toggle/delete |
-| `todo-input` | Emits new task text |
-| `todo-list` | Receives todos, renders items |
-| `todo-item` | Displays single todo, emits toggle/delete |
+| Module | Purpose |
+|--------|---------|
+| `todo-page` | Main container. Holds `todos` Signal, handles add/toggle/delete logic |
+| `todo-input` | Input component. Captures text and emits `todoAdded` event |
+| `todo-list` | List container. Receives todos array, forwards toggle/delete events |
+| `todo-item` | Item display. Shows checkbox, text, delete button. Emits events |
 
 ## State Management
 

@@ -69,8 +69,20 @@ src/styles/        # Global SCSS partials
 - Use standalone components (Angular 20 default)
 - Prefer Signals over BehaviorSubject for local state
 - Use `inject()` function over constructor injection
+- Use `input()` / `output()` functions instead of `@Input()` / `@Output()` decorators
 - Use `@if`, `@for`, `@switch` control flow syntax (Angular 17+)
 - Component files: `.ts` for logic, `.html` for template, `.css` for styles
+
+### Signal Inputs/Outputs Example
+```typescript
+// ✅ Modern: signal-based
+todo = input.required<Todo>();
+toggled = output<string>();
+
+// ❌ Avoid: decorator-based
+@Input() todo!: Todo;
+@Output() toggled = new EventEmitter<string>();
+```
 
 ## Code Style
 - Prefer `const` over `let` when variable won't be reassigned

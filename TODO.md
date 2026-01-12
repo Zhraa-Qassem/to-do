@@ -1,92 +1,79 @@
 # Implementation Checklist
 
-> **Workflow**: Implement → Verify  
-> **Instructions**: Work through tasks sequentially.
+---
+
+## Phase 1: Components
+
+### Todo Item
+- [ ] Create component at `features/todo/presentation/components/todo-item/`
+- [ ] Add input for todo data
+- [ ] Add outputs for toggle and delete events
+- [ ] Template: checkbox, task text, delete button
+- [ ] Style: flex layout, strikethrough when completed
+
+### Todo Input
+- [ ] Create component at `features/todo/presentation/components/todo-input/`
+- [ ] Add output for when task is added
+- [ ] Template: text input with placeholder
+- [ ] Handle Enter key to submit
+- [ ] Clear input after submission
+
+### Todo List
+- [ ] Create component at `features/todo/presentation/components/todo-list/`
+- [ ] Add input for todos array
+- [ ] Add outputs to forward toggle/delete events
+- [ ] Template: loop through todos, show empty state message
+- [ ] Style: list container
+
+### Todo Page
+- [ ] Create component at `features/todo/presentation/pages/todo-page/`
+- [ ] Define Todo interface (id, text, completed, createdAt)
+- [ ] Create todos signal for state
+- [ ] Create computed signal for remaining count
+- [ ] Add methods: addTodo, toggleTodo, deleteTodo
+- [ ] Template: header, input, list, counter
+- [ ] Style: centered container
 
 ---
 
-## Phase 1: Model
+## Phase 2: Integration
 
-- [ ] Create `src/app/features/todo/models/todo.model.ts`
-  - Define `Todo` interface: `id`, `text`, `completed`, `createdAt`
-- [ ] Verify: `ng build` compiles
-
----
-
-## Phase 2: Components
-
-### 2.1 Todo Item
-- [ ] Create `src/app/features/todo/presentation/components/todo-item/`
-- [ ] `todo-item.component.ts`: `@Input() todo`, `@Output() toggled`, `@Output() deleted`
-- [ ] `todo-item.component.html`: checkbox, text, delete button
-- [ ] `todo-item.component.css`: flex layout, strikethrough for completed
-
-### 2.2 Todo Input
-- [ ] Create `src/app/features/todo/presentation/components/todo-input/`
-- [ ] `todo-input.component.ts`: `@Output() todoAdded`
-- [ ] `todo-input.component.html`: input field, Enter key handler
-- [ ] `todo-input.component.css`: input styling
-
-### 2.3 Todo List
-- [ ] Create `src/app/features/todo/presentation/components/todo-list/`
-- [ ] `todo-list.component.ts`: `@Input() todos`, `@Output() toggled`, `@Output() deleted`
-- [ ] `todo-list.component.html`: `@for` loop, `@if` empty state
-- [ ] `todo-list.component.css`: list styling
-
-### 2.4 Todo Page
-- [ ] Create `src/app/features/todo/presentation/pages/todo-page/`
-- [ ] `todo-page.component.ts`:
-  - `todos = signal<Todo[]>([])`
-  - `remainingCount = computed(...)`
-  - `addTodo()`, `toggleTodo()`, `deleteTodo()` methods
-- [ ] `todo-page.component.html`: header, input, list, counter
-- [ ] `todo-page.component.css`: container styling
+- [ ] Create routes file at `features/todo/todo.routes.ts`
+- [ ] Update `app.routes.ts` to include todo route
+- [ ] Verify app runs with `ng serve`
 
 ---
 
-## Phase 3: Integration
-
-- [ ] Create `src/app/features/todo/todo.routes.ts`
-- [ ] Update `src/app/app.routes.ts` with todo route
-- [ ] Verify: `ng serve` - app works
-
----
-
-## Phase 4: Manual Testing
+## Phase 3: Testing
 
 - [ ] Add a new task
 - [ ] Mark task as complete
 - [ ] Delete a task
-- [ ] Verify counter updates correctly
+- [ ] Verify counter updates
 
 ---
 
-## Phase 5: Polish
+## Phase 4: Polish
 
-- [ ] Add hover/focus states
+- [ ] Add hover and focus states
 - [ ] Add transitions
-- [ ] Ensure mobile responsive
-- [ ] Keyboard accessibility (Tab navigation)
+- [ ] Make mobile responsive
+- [ ] Ensure keyboard navigation works
 
 ---
 
 <!--
 ## Future: API Integration
 
-When ready to add persistence:
-
-- [ ] Create `src/app/features/todo/core/use-cases/todo.use-case.ts`
-- [ ] Create `src/app/features/todo/data/repositories/todo.repository.ts`
-- [ ] Create `src/app/features/todo/data/data-sources/todo-api.data-source.ts`
-- [ ] Implement API calls: GET, POST, PUT, DELETE
-- [ ] Add loading states
-- [ ] Add error handling
+- [ ] Add use-cases layer in core/
+- [ ] Add repository layer in data/
+- [ ] Implement API data source
+- [ ] Add loading and error states
 -->
 
 ---
 
-## Completion Criteria
+## Done When
 
-✅ All checkboxes checked  
 ✅ `ng build` succeeds  
-✅ App functions as described in PLANNED_INTERFACE.md
+✅ All features work as described in PLANNED_INTERFACE.md

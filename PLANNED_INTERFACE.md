@@ -31,6 +31,23 @@ A simple todo list application for managing daily tasks. Add tasks, mark them co
 ### Empty State
 - Message: "No tasks yet. Add one above!"
 
+## Usage Examples
+
+**Adding a task:**
+1. Click input field
+2. Type "Buy groceries"
+3. Press Enter
+4. Task appears in list
+
+**Completing a task:**
+1. Click checkbox next to task
+2. Task shows strikethrough
+3. Counter updates
+
+**Deleting a task:**
+1. Click delete button (X)
+2. Task removed from list
+
 ## Data Structure
 
 ```typescript
@@ -42,10 +59,3 @@ interface Todo {
 }
 ```
 
-## Out of Scope (v1)
-
-- Data persistence (localStorage/backend)
-- User authentication
-- Categories or tags
-- Due dates
-- Priority levels
