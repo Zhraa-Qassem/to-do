@@ -1,0 +1,21 @@
+<div class="input-container">
+  <input
+    type="text"
+    class="todo-input"
+    placeholder="What needs to be done?"
+    [value]="inputText()"
+    (input)="inputText.set($any($event.target).value)"
+    (keydown)="onKeydown($event)"
+  />
+  <button class="add-btn" (click)="onSubmit()" [disabled]="!inputText().trim()">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="currentColor"
+    >
+      <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+    </svg>
+  </button>
+</div>
